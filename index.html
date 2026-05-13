@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript 物件屬性操作</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        .container { border: 1px solid #ccc; padding: 15px; border-radius: 8px; }
+        h3 { color: #333; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h3>1. 原始物件的所有屬性：</h3>
+        <p id="all-props"></p>
+
+        <h3>2. 刪除 'age' 屬性後的物件內容：</h3>
+        <pre id="final-object"></pre>
+    </div>
+
+    <script>
+        // 根據 image_666cde.png 定義的 Sample object
+        var Person = {
+            firstName : "Tony",
+            lastName : "Lee",
+            age : 50,
+            eyeColor : "Blue"
+        };
+
+        // 1. 列出所有屬性 (Properties)
+        var properties = Object.keys(Person).join(", ");
+        document.getElementById("all-props").innerText = properties;
+
+        // 2. 刪除 age 屬性
+        delete Person.age;
+
+        // 3. 在網頁上印出刪除後的物件
+        document.getElementById("final-object").innerText = JSON.stringify(Person, null, 4);
+
+        // 同時在控制台輸出結果以便偵錯
+        console.log("所有屬性:", properties);
+        console.log("刪除 age 後的物件:", Person);
+    </script>
+</body>
+</html>
